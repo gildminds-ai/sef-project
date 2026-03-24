@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Requests</title>
+</head>
+<body style="font-family: Arial; background:#f2f2f2; text-align:center;">
+
+<h1>All Student Requests</h1>
+
+{% for item in data %}
+    <div style="background:white; padding:15px; margin:10px; border-radius:10px; width:300px; margin:auto;">
+        <p><b>Name:</b> {{ item.name }}</p>
+        <p><b>Problem:</b> {{ item.problem }}</p>
+        <p><b>Amount:</b> {{ item.amount }}</p>
+        {% if item.priority == "HIGH PRIORITY" %}
+            <p style="color:red;"><b>Priority:</b> {{ item.priority }}</p>
+        {% else %}
+            <p style="color:green;"><b>Priority:</b> {{ item.priority }}</p>
+        {% endif %}
+    </div>
+{% endfor %}
+
+<br>
+<a href="/">Go Back</a>
+
+</body>
+</html>
